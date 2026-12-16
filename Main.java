@@ -82,11 +82,12 @@ public class Main {
     private static void simulateMealAllowance(Scanner scanner, AssetAccount account) {
         System.out.println("--- 1. SIMULATED MEAL SPENDING ---");
         int mealsPerDay = readNonNegativeInt(scanner, "Enter number of meals per day: ");
+        double[] mealCosts = new double[mealsPerDay];
 
         double dailyMealCost = 0.0;
-        for (int i = 1; i <= mealsPerDay; i++) {
-            double mealCost = readNonNegativeDouble(scanner, "Enter cost for Meal " + i + ": ");
-            dailyMealCost += mealCost;
+        for (int i = 0; i < mealsPerDay; i++) {
+            mealCosts[i] = readNonNegativeDouble(scanner, "Enter cost for Meal " + (i + 1) + ": ");
+            dailyMealCost += mealCosts[i];
         }
 
         double monthlyMealCost = dailyMealCost * account.getDaysInMonth();
@@ -112,11 +113,12 @@ public class Main {
     private static void recordDailyActualSpending(Scanner scanner, AssetAccount account) {
         System.out.println("--- 2. ACTUAL DAILY SPENDING USED ---");
         int actualMeals = readNonNegativeInt(scanner, "Enter actual number of meals eaten today: ");
+        double[] actualMealCosts = new double[actualMeals];
 
         double actualSpent = 0.0;
-        for (int i = 1; i <= actualMeals; i++) {
-            double mealCost = readNonNegativeDouble(scanner, "Enter actual cost for Meal " + i + ": ");
-            actualSpent += mealCost;
+        for (int i = 0; i < actualMeals; i++) {
+            actualMealCosts[i] = readNonNegativeDouble(scanner, "Enter actual cost for Meal " + (i + 1) + ": ");
+            actualSpent += actualMealCosts[i];
         }
 
         account.addActualSpent(actualSpent);
